@@ -45,7 +45,7 @@ Every observation is captured live by `.github/workflows/collect_hourly.yml` (`s
 
 Table 1 reports mean liquidity, 24h volume, CLMM LP fee tiers, gross `|Basis|`, and net fee-adjusted arbitrage edge (`basis_net_of_fee_bps = |basis_vs_last_bps| - fee_bps`) across all 13 `xStocks` pools in our baseline sample ($N = 65$ pool-hours).
 
-| Token | Underlying | DEX | Pool Liq (\$k) | 24h Vol (\$k) | LP Fee (`bps`) | Mean `|Basis|` (`bps`) | Max `|Basis|` (`bps`) | Net Edge (`bps`) | Clears Fee (%) |
+| Token | Underlying | DEX | Pool Liq (\$k) | 24h Vol (\$k) | LP Fee (`bps`) | Mean Abs. Basis (`bps`) | Max Abs. Basis (`bps`) | Net Edge (`bps`) | Clears Fee (%) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | **`SPYx`** | `SPY` | `raydium` | 255.7 | 784.0 | **1.0** | 100.70 | 112.60 | **+99.70** | **100.0%** |
 | **`MSFTx`** | `MSFT` | `raydium` | 310.4 | 80.5 | 10.0 | 82.03 | 101.27 | **+72.03** | **100.0%** |
@@ -71,14 +71,14 @@ Look closely at the arbitrage economics revealed in Figure 1: headline gross bas
 
 Table 2 and Figure 2 contrast pricing efficiency and trading intensity across all four U.S. equity trading sessions captured to date:
 
-| U.S. Equity Session | $N$ Obs | Mean Signed Basis (`bps`) | Mean `|Basis|` (`bps`) | Median `|Basis|` (`bps`) | Mean Net Edge (`bps`) | Clears Fee (%) | Mean 1h Vol (`$k`) |
+| U.S. Equity Session | $N$ Obs | Mean Signed Basis (`bps`) | Mean Abs. Basis (`bps`) | Median Abs. Basis (`bps`) | Mean Net Edge (`bps`) | Clears Fee (%) | Mean 1h Vol (\$k) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **`REGULAR_CASH` (09:30–16:00 ET)** | 13 | +21.75 | 38.67 | 26.88 | +18.51 | 53.8% | **89.93** |
 | **`PRE_MARKET` (04:00–09:30 ET)** | 13 | +31.08 | 35.80 | 30.57 | +15.65 | 61.5% | 16.93 |
 | **`AFTER_HOURS` (16:00–20:00 ET)** | 13 | +21.62 | 32.11 | 25.19 | +11.95 | 53.8% | 19.39 |
 | **`OVERNIGHT_CLOSED` (20:00–04:00 ET)** | **26** | +16.04 | **79.70** | **69.54** | **+59.55** | **80.8%** | 17.23 |
 
-1. **Volume Drops $5\times$ Off-Hours While Basis Doubles:** Average hourly pool volume peaks at `\$89.93k` during `REGULAR_CASH` and compresses to `\$16.93k`–`\$19.39k` across extended and overnight windows. Simultaneously, mean `|Basis|` jumps from `32.11–38.67 bps` (when Nasdaq/NYSE or ECN quotes update continuously) to **`79.70 bps`** (`69.54 bps` median) during `OVERNIGHT_CLOSED`, raising fee-clearing dislocations from `53.8%` to `80.8%`.
+1. **Volume Drops $5\times$ Off-Hours While Basis Doubles:** Average hourly pool volume peaks at \$89.93k during `REGULAR_CASH` and compresses to \$16.93k–\$19.39k across extended and overnight windows. Simultaneously, mean absolute basis jumps from `32.11–38.67 bps` (when Nasdaq/NYSE or ECN quotes update continuously) to **`79.70 bps`** (`69.54 bps` median) during `OVERNIGHT_CLOSED`, raising fee-clearing dislocations from `53.8%` to `80.8%`.
 2. **Preliminary HC3 Regression & Liquidity Plot (Table 3 & Figure 3):** In our initial pilot OLS regression (`|basis_vs_last_bps|` on `fee_bps`, `ln(liq)`, `off_hours`, and `vol_h1_k`), `off_hours` enters positively (`+20.97 bps`, HC3 SE `= 15.06`, $t = +1.39$, $N = 65$, $R^2 = 0.0468$). While statistical precision awaits multi-day accumulation through the December 24–27 Christmas closure, the directional contrast already matches theoretical H1 predictions cleanly.
 
 ![Basis Dislocation and Hourly Volume Across Trading Sessions](../figures/fig2_regime_session_dynamics.png)

@@ -63,10 +63,23 @@ Table 1 reports mean liquidity, 24h volume, CLMM LP fee tiers, gross \texttt{|Ba
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-Token & Underlying & DEX & Pool Liq (\$k) & 24h Vol (\$k) & LP Fee (\texttt{bps}) & Mean ` & Basis & \texttt{ (}bps`) & Max ` & Basis & \texttt{ (}bps`) & Net Edge (\texttt{bps}) & Clears Fee (\%) \\
+Token & Underlying & DEX & Pool Liq (\$k) & 24h Vol (\$k) & LP Fee (\texttt{bps}) & Mean Abs. Basis (\texttt{bps}) & Max Abs. Basis (\texttt{bps}) & Net Edge (\texttt{bps}) & Clears Fee (\%) \\
 \midrule
+\textbf{\texttt{SPYx}} & \texttt{SPY} & \texttt{raydium} & 255.7 & 784.0 & \textbf{1.0} & 100.70 & 112.60 & \textbf{+99.70} & \textbf{100.0\%} \\
+\textbf{\texttt{MSFTx}} & \texttt{MSFT} & \texttt{raydium} & 310.4 & 80.5 & 10.0 & 82.03 & 101.27 & \textbf{+72.03} & \textbf{100.0\%} \\
+\textbf{\texttt{NVDAx}} & \texttt{NVDA} & \texttt{raydium} & 2,408.8 & 2,261.9 & 10.0 & 73.32 & 242.00 & \textbf{+63.32} & \textbf{100.0\%} \\
+\textbf{\texttt{MSTRx}} & \texttt{MSTR} & \texttt{raydium} & 740.2 & 245.9 & 25.0 & 79.86 & 163.38 & +54.86 & 80.0\% \\
+\textbf{\texttt{COINx}} & \texttt{COIN} & \texttt{orca} & 152.4 & 141.8 & 16.0 & 66.49 & 155.60 & +50.49 & 40.0\% \\
+\textbf{\texttt{CRCLx}} & \texttt{CRCL} & \texttt{raydium} & 2,643.3 & 1,443.9 & 10.0 & 56.17 & 135.40 & +46.17 & 40.0\% \\
+\textbf{\texttt{GOOGLx}} & \texttt{GOOGL} & \texttt{orca} & 159.3 & 304.5 & \textbf{5.0} & 42.02 & 69.82 & +37.02 & \textbf{100.0\%} \\
+\textbf{\texttt{QQQx}} & \texttt{QQQ} & \texttt{raydium} & 2,349.4 & 271.0 & 10.0 & 40.58 & 57.47 & +30.58 & 80.0\% \\
+\textbf{\texttt{METAX}} & \texttt{META} & \texttt{raydium} & 323.1 & 228.0 & 15.0 & 42.22 & 69.26 & +27.22 & \textbf{100.0\%} \\
+\textbf{\texttt{TSLAx}} & \texttt{TSLA} & \texttt{raydium} & 2,038.1 & 880.9 & 10.0 & 24.39 & 97.80 & +14.39 & 40.0\% \\
+\textbf{\texttt{AAPLx}} & \texttt{AAPL} & \texttt{raydium} & 231.8 & 66.9 & 25.0 & 34.50 & 66.57 & +9.50 & 80.0\% \\
+\textbf{\texttt{AMZNx}} & \texttt{AMZN} & \texttt{raydium} & 426.5 & 25.6 & 25.0 & 10.46 & 21.47 & \textbf{-14.54} & \textbf{0.0\%} \\
+\textbf{\texttt{HOODx}} & \texttt{HOOD} & \texttt{raydium} & 924.5 & 5.2 & \textbf{100.0} & 38.83 & 63.06 & \textbf{-61.17} & \textbf{0.0\%} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -88,16 +101,20 @@ Table 2 and Figure 2 contrast pricing efficiency and trading intensity across al
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccccc}
+\begin{tabular}{lccccccc}
 \toprule
-U.S. Equity Session & $N$ Obs & Mean Signed Basis (\texttt{bps}) & Mean ` & Basis & \texttt{ (}bps`) & Median ` & Basis & \texttt{ (}bps`) & Mean Net Edge (\texttt{bps}) & Clears Fee (\%) & Mean 1h Vol (\texttt{\$k}) \\
+U.S. Equity Session & $N$ Obs & Mean Signed Basis (\texttt{bps}) & Mean Abs. Basis (\texttt{bps}) & Median Abs. Basis (\texttt{bps}) & Mean Net Edge (\texttt{bps}) & Clears Fee (\%) & Mean 1h Vol (\$k) \\
 \midrule
+\textbf{\texttt{REGULAR\_CASH} (09:30--16:00 ET)} & 13 & +21.75 & 38.67 & 26.88 & +18.51 & 53.8\% & \textbf{89.93} \\
+\textbf{\texttt{PRE\_MARKET} (04:00--09:30 ET)} & 13 & +31.08 & 35.80 & 30.57 & +15.65 & 61.5\% & 16.93 \\
+\textbf{\texttt{AFTER\_HOURS} (16:00--20:00 ET)} & 13 & +21.62 & 32.11 & 25.19 & +11.95 & 53.8\% & 19.39 \\
+\textbf{\texttt{OVERNIGHT\_CLOSED} (20:00--04:00 ET)} & \textbf{26} & +16.04 & \textbf{79.70} & \textbf{69.54} & \textbf{+59.55} & \textbf{80.8\%} & 17.23 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{enumerate}
-\item \textbf{Volume Drops $5\times$ Off-Hours While Basis Doubles:} Average hourly pool volume peaks at \texttt{/\$89.93k} during \texttt{REGULAR\_CASH} and compresses to \texttt{/\$16.93k}--\texttt{/\$19.39k} across extended and overnight windows. Simultaneously, mean \texttt{|Basis|} jumps from \texttt{32.11--38.67 bps} (when Nasdaq/NYSE or ECN quotes update continuously) to \textbf{\texttt{79.70 bps}} (\texttt{69.54 bps} median) during \texttt{OVERNIGHT\_CLOSED}, raising fee-clearing dislocations from \texttt{53.8\%} to \texttt{80.8\%}.
+\item \textbf{Volume Drops $5\times$ Off-Hours While Basis Doubles:} Average hourly pool volume peaks at \$89.93k during \texttt{REGULAR\_CASH} and compresses to \$16.93k--\$19.39k across extended and overnight windows. Simultaneously, mean absolute basis jumps from \texttt{32.11--38.67 bps} (when Nasdaq/NYSE or ECN quotes update continuously) to \textbf{\texttt{79.70 bps}} (\texttt{69.54 bps} median) during \texttt{OVERNIGHT\_CLOSED}, raising fee-clearing dislocations from \texttt{53.8\%} to \texttt{80.8\%}.
 \item \textbf{Preliminary HC3 Regression \& Liquidity Plot (Table 3 \& Figure 3):} In our initial pilot OLS regression (\texttt{|basis\_vs\_last\_bps|} on \texttt{fee\_bps}, \texttt{ln(liq)}, \texttt{off\_hours}, and \texttt{vol\_h1\_k}), \texttt{off\_hours} enters positively (\texttt{+20.97 bps}, HC3 SE \texttt{= 15.06}, $t = +1.39$, $N = 65$, $R^2 = 0.0468$). While statistical precision awaits multi-day accumulation through the December 24--27 Christmas closure, the directional contrast already matches theoretical H1 predictions cleanly.
 \end{enumerate}
 
