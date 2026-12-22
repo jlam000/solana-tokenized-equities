@@ -1,4 +1,4 @@
-"""Verification tests for the 24/7 xStocks hourly collector."""
+"""Verification tests for the 24/7 xStocks collector and econometric pipeline."""
 from pathlib import Path
 import pandas as pd
 
@@ -20,3 +20,21 @@ def test_archive_schema_and_live_capture():
     assert latest["fee_bps"].notna().sum() >= 10
     assert (latest["fee_bps"].dropna() > 0).all()
     assert latest["basis_net_of_fee_bps"].notna().sum() >= 10
+
+
+def test_econometric_outputs_and_deliverables():
+    t1 = pd.read_csv(ROOT / "data" / "tables" / "table1_universe_fee_bounds.csv")
+    t2 = pd.read_csv(ROOT / "data" / "tables" / "table2_session_regime_basis.csv")
+    t3 = pd.read_csv(ROOT / "data" / "tables" / "table3_basis_determinants_ols.csv")
+    assert len(t1) == 13
+    assert len(t2) >= 4
+    assert len(t3) == 5
+    for f in [
+        "fig1_basis_vs_fee_tiers.png",
+        "fig2_regime_session_dynamics.png",
+        "fig3_liquidity_and_arb_efficiency.png",
+    ]:
+        p = ROOT / "figures" / f
+        assert p.exists() and p.stat().st_size > 30_000
+    assert (ROOT / "paper" / "PAPER.md").exists()
+    assert (ROOT / "paper" / "PAPER.pdf").exists()

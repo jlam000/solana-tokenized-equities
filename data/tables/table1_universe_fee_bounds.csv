@@ -1,0 +1,14 @@
+xstock,equity,dex_id,n_obs,mean_liq_k,mean_vol24_k,fee_bps,mean_abs_basis_bps,max_abs_basis_bps,mean_net_edge_bps,pct_clears_fee
+SPYx,SPY,raydium,5,255.7,784.0,1.0,100.7,112.6,99.7,100.0
+MSFTx,MSFT,raydium,5,310.4,80.5,10.0,82.03,101.27,72.03,100.0
+NVDAx,NVDA,raydium,5,2408.8,2261.9,10.0,73.32,242.0,63.32,100.0
+MSTRx,MSTR,raydium,5,740.2,245.9,25.0,79.86,163.38,54.86,80.0
+COINx,COIN,orca,5,152.4,141.8,16.0,66.49,155.6,50.49,40.0
+CRCLx,CRCL,raydium,5,2643.3,1443.9,10.0,56.17,135.4,46.17,40.0
+GOOGLx,GOOGL,orca,5,159.3,304.5,5.0,42.02,69.82,37.02,100.0
+QQQx,QQQ,raydium,5,2349.4,271.0,10.0,40.58,57.47,30.58,80.0
+METAX,META,raydium,5,323.1,228.0,15.0,42.22,69.26,27.22,100.0
+TSLAx,TSLA,raydium,5,2038.1,880.9,10.0,24.39,97.8,14.39,40.0
+AAPLx,AAPL,raydium,5,231.8,66.9,25.0,34.5,66.57,9.5,80.0
+AMZNx,AMZN,raydium,5,426.5,25.6,25.0,10.46,21.47,-14.54,0.0
+HOODx,HOOD,raydium,5,924.5,5.2,100.0,38.83,63.06,-61.17,0.0
