@@ -83,6 +83,35 @@ def fetch_yahoo_equity(sym: str) -> dict:
     }
 
 
+def fetch_pool_fees_bps(ds_pairs: dict) -> dict[str, float]:
+    """Fetch live CLMM LP fee tiers (bps) for Raydium v3 and Orca v2 pools."""
+    fee_map: dict[str, float] = {}
+    ray_addrs = [p["pairAddress"] for p in ds_pairs.values() if p.get("dexId") == "raydium" and p.get("pairAddress")]
+    orca_addrs = [p["pairAddress"] for p in ds_pairs.values() if p.get("dexId") == "orca" and p.get("pairAddress")]
+
+    if ray_addrs:
+        try:
+            r = SESS.get(f"https://api-v3.raydium.io/pools/info/ids?ids={','.join(ray_addrs)}", timeout=15)
+            if r.status_code == 200:
+                for p in (r.json().get("data") or []):
+                    if p and p.get("id") and p.get("feeRate") is not None:
+                        fee_map[p["id"].lower()] = round(float(p["feeRate"]) * 10000.0, 2)
+        except Exception:
+            pass
+
+    for pa in orca_addrs:
+        try:
+            r = SESS.get(f"https://api.orca.so/v2/solana/pools/{pa}", timeout=12)
+            if r.status_code == 200:
+                d = r.json().get("data") or {}
+                if d.get("feeRate") is not None:
+                    fee_map[pa.lower()] = round(float(d["feeRate"]) / 100.0, 2)
+        except Exception:
+            pass
+
+    return fee_map
+
+
 def collect_once() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now_utc = datetime.now(timezone.utc)
@@ -100,6 +129,7 @@ def collect_once() -> int:
     ds_resp = SESS.get(f"https://api.dexscreener.com/latest/dex/pairs/solana/{addrs}", timeout=20)
     ds_resp.raise_for_status()
     ds_pairs = {p["pairAddress"].lower(): p for p in (ds_resp.json().get("pairs") or [])}
+    fee_map = fetch_pool_fees_bps(ds_pairs)
 
     # Fetch TradFi reference per unique underlying ticker
     equities = sorted({i["equity"] for i in items})
@@ -122,6 +152,8 @@ def collect_once() -> int:
         reg_px = tf.get("tradfi_reg_close_px")
         basis_vs_last_bps = ((dex_px / ref_px) - 1.0) * 10000.0 if (dex_px and ref_px) else None
         basis_vs_reg_bps = ((dex_px / reg_px) - 1.0) * 10000.0 if (dex_px and reg_px) else None
+        fee_bps = fee_map.get(pa)
+        basis_net_of_fee_bps = (abs(basis_vs_last_bps) - fee_bps) if (basis_vs_last_bps is not None and fee_bps is not None) else None
 
         rows.append({
             "snapshot_hour_utc": snap_ts,
@@ -132,6 +164,7 @@ def collect_once() -> int:
             "dex_id": p.get("dexId"),
             "quote_token": p.get("quoteToken", {}).get("symbol"),
             "pair_address": p.get("pairAddress"),
+            "fee_bps": fee_bps,
             "dex_price_usd": dex_px,
             "dex_liq_usd": float((p.get("liquidity") or {}).get("usd") or 0.0),
             "vol_h1_usd": float((p.get("volume") or {}).get("h1") or 0.0),
@@ -144,6 +177,7 @@ def collect_once() -> int:
             "tradfi_last_ts_utc": tf.get("tradfi_last_ts_utc"),
             "basis_vs_last_bps": basis_vs_last_bps,
             "basis_vs_reg_bps": basis_vs_reg_bps,
+            "basis_net_of_fee_bps": basis_net_of_fee_bps,
         })
 
     out_csv = DATA_DIR / "xstocks_hourly.csv"
