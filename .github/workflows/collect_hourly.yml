@@ -2,8 +2,12 @@ name: Collect Hourly xStocks
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: xstocks-hourly-collector
+  cancel-in-progress: false
 
 permissions:
   contents: write
