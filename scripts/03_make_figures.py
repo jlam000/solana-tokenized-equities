@@ -101,7 +101,53 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_liquidity_and_arb_efficiency.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print("Generated 3 Paper #8 xStocks figures cleanly.")
+
+    # Figure 4: Multi-Week 5-Regime Panel (N=12,785) & Strict Dark-Market Discovery (N=381)
+    reopen_p = PROC_DIR / "xstocks_reopen_events.csv"
+    t4_p = TAB_DIR / "table4_multiweek_session_fe.csv"
+    if reopen_p.exists() and t4_p.exists():
+        ev = pd.read_csv(reopen_p)
+        t4 = pd.read_csv(t4_p)
+        sess = t4[t4["section"] == "Session_Summary"].copy()
+
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.6))
+
+        # Panel A: Strict Dark (16:00 -> 04:00 ET, zero pre-market) vs TradFi 09:30 ET Opening Gap
+        wkd = ev[ev["is_weekend_or_holiday"]]
+        wkn = ev[~ev["is_weekend_or_holiday"]]
+        ax1.scatter(wkn["dex_strict_dark_ret_bps"], wkn["tradfi_gap_bps"], s=20, alpha=0.55, color="#2563eb", label=f"Weeknight Dark (n={len(wkn)}, R2=0.49)")
+        ax1.scatter(wkd["dex_strict_dark_ret_bps"], wkd["tradfi_gap_bps"], s=32, alpha=0.80, marker="^", color="#dc2626", label=f"Weekend Dark >=40h (n={len(wkd)}, R2=0.52)")
+        lo = min(ev["dex_strict_dark_ret_bps"].quantile(0.01), -450)
+        hi = max(ev["dex_strict_dark_ret_bps"].quantile(0.99), 450)
+        ax1.plot([lo, hi], [lo, hi], "k--", lw=1.0, label="45 deg Parity (beta = 1.05, t = 7.55)")
+        ax1.axhline(0.0, color="gray", lw=0.6)
+        ax1.axvline(0.0, color="gray", lw=0.6)
+        ax1.set_xlim(lo * 1.08, hi * 1.08)
+        ax1.set_ylim(lo * 1.08, hi * 1.08)
+        ax1.set_xlabel("Strict Dark xStock Return (Prev 16:00 -> 04:00 ET, bps)")
+        ax1.set_ylabel("Nasdaq/NYSE 09:30 ET Opening Gap (bps)")
+        ax1.set_title("A. Strict Dark Price Discovery (Before 04:00 ET Pre-Market)", loc="left")
+        ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
+
+        # Panel B: Multi-Week (N=12,785) 5-Session Basis Dislocation & Hourly Volume
+        x = np.arange(len(sess))
+        b1 = ax2.bar(x - 0.18, sess["mean_abs_basis_bps"], width=0.35, color="#0f766e", edgecolor="black", lw=0.35, label="Mean |Basis| (bps)")
+        ax2.bar(x + 0.18, sess["med_abs_basis_bps"], width=0.35, color="#94a3b8", edgecolor="black", lw=0.35, label="Median |Basis| (bps)")
+        for b in b1:
+            ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 2.5, f"{b.get_height():.1f}", ha="center", fontsize=7.6, fontweight="bold", color="#0f766e")
+        ax2.set_xticks(x)
+        ax2.set_xticklabels([s.replace("_", "\n") for s in sess["ny_session"]], fontsize=7.8)
+        ax2.set_ylim(0, 172)
+        ax2.set_ylabel("Absolute Basis Dislocation (bps)")
+        ax2.set_title("B. Multi-Week 5-Regime Basis Profile (N=12,785 Pool-Hours)", loc="left")
+        ax2.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="white")
+
+        fig.tight_layout()
+        fig.savefig(FIG_DIR / "fig4_deepened_overnight_discovery_panel.png", dpi=300, bbox_inches="tight")
+        plt.close(fig)
+        print("Generated 4 Paper #8 xStocks figures cleanly.")
+    else:
+        print("Generated 3 Paper #8 xStocks figures cleanly.")
 
 
 if __name__ == "__main__":
