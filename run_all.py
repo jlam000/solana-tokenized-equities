@@ -10,6 +10,7 @@ def main() -> None:
     for script in [
         ROOT / "scripts" / "02_microstructure_analysis.py",
         ROOT / "scripts" / "05_deepen_journal_analysis.py",
+        ROOT / "scripts" / "06_deepen_vecm_cme_holiday.py",
         ROOT / "scripts" / "03_make_figures.py",
     ]:
         subprocess.run([sys.executable, str(script)], check=True)

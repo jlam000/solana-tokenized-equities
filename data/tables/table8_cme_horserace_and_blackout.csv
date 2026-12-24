@@ -1,0 +1,7 @@
+panel,specification,n_obs,beta_dex,t_dex,p_dex,beta_nq_or_btc,t_nq_or_btc,r2_cme_only,r2_with_dex,delta_r2_pp
+A_CME_Futures_HorseRace,A1. All 13 xStocks (Dark vs CME ES/NQ + BTC),385,0.7878,6.32,0.0,-0.3034,-0.51,0.4179,0.5571,13.93
+A_CME_Futures_HorseRace,A2. Mega-Cap Tech Only (7 Tickers),204,0.5237,3.82,0.00014,0.249,0.54,0.4102,0.4676,5.73
+A_CME_Futures_HorseRace,A3. Crypto-Beta Equities (COIN/MSTR/CRCL/HOOD),124,0.5208,2.17,0.02971,-0.628,-0.59,0.5999,0.6238,2.39
+A_CME_Futures_HorseRace,A4. Index ETFs (SPYx + QQQx),57,0.1459,0.47,0.63705,0.2189,0.27,0.6956,0.6974,0.18
+B_49h_CME_Closed_Blackout,B1. Total Blackout (Fri 17:00->Sun 17:59 ET) -> Mon 09:30 Open (Hit=64.6%),79,1.1734,2.37,0.0178,,,0.0,0.3036,30.36
+B_49h_CME_Closed_Blackout,B2. Total Blackout + BTC Control -> Mon 09:30 Open (Hit=64.6%),79,0.4414,1.24,0.21411,0.9533,2.98,0.4749,0.4997,2.49

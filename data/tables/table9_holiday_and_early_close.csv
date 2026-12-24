@@ -1,0 +1,6 @@
+holiday_regime,n_obs,mean_abs_basis_bps,med_abs_basis_bps,pct_clears_fee,mean_vol_h1_k,fe_delta_basis_bps,t_hc3,p_hc3,fe_dlog_vol
+Normal_Weekday_Cash,2544,71.55,51.06,79.8,93.27,0.0,,,0.0
+Early_Close_Pre1300ET,102,71.62,47.94,89.2,84.59,1.08,0.17,0.86432,-0.051
+Early_Close_Post1300ET,63,54.03,37.43,73.0,19.03,-16.21,-2.22,0.02657,-1.705
+Thanksgiving_Full_Closure,85,67.81,57.46,89.4,21.58,-1.98,-0.37,0.70947,-2.083
+Live_Christmas_Eve_1447ET_PostClose,13,34.06,25.36,61.5,6.82,,,,

@@ -60,3 +60,26 @@ def test_multiweek_panel_and_h3_discovery():
     assert len(t6) == 5
     assert float(t6.iloc[1]["cum_net_ret_pct"]) > 0.0
 
+
+def test_vecm_cme_horserace_and_holidays():
+    t7 = pd.read_csv(ROOT / "data" / "tables" / "table7_vecm_hasbrouck_cash_hours.csv")
+    t8 = pd.read_csv(ROOT / "data" / "tables" / "table8_cme_horserace_and_blackout.csv")
+    t9 = pd.read_csv(ROOT / "data" / "tables" / "table9_holiday_and_early_close.csv")
+    assert len(t7) == 13
+    # Crypto-beta achieves higher mean Hasbrouck DEX IS than Index ETFs
+    cat_is = t7.groupby("category")["hasbrouck_dex_mid_pct"].mean()
+    assert cat_is["Crypto-Beta"] > cat_is["Index ETF"]
+    # CME Horse-Race: All 13 and Mega-Cap Tech significant over ES=F+NQ=F+BTC; Index ETF placebo null
+    a1 = t8[t8["specification"].str.startswith("A1.")].iloc[0]
+    a2 = t8[t8["specification"].str.startswith("A2.")].iloc[0]
+    a4 = t8[t8["specification"].str.startswith("A4.")].iloc[0]
+    b1 = t8[t8["specification"].str.startswith("B1.")].iloc[0]
+    assert a1["t_dex"] > 4.0 and a1["delta_r2_pp"] > 8.0
+    assert a2["t_dex"] > 2.5 and a4["p_dex"] > 0.20
+    assert b1["t_dex"] > 2.0 and b1["r2_with_dex"] > 0.20
+    # Holiday volume collapses during Thanksgiving and Post-13:00 ET early closes
+    thx = t9[t9["holiday_regime"] == "Thanksgiving_Full_Closure"].iloc[0]
+    assert thx["fe_dlog_vol"] < -1.0
+    p5 = ROOT / "figures" / "fig5_vecm_cme_horserace_and_holidays.png"
+    assert p5.exists() and p5.stat().st_size > 40_000
+
